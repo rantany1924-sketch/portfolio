@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #06060a;
+  color: #f4f5f8;
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom sleek scrollbar for 3D ScrollControls container and 2D flat view */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(6, 6, 10, 0.9);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.45);
+}
+
+/* Subtle film grain overlay */
+.film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 0.65px, transparent 0.65px);
+  background-size: 3px 3px;
+}
+
+/* Glassmorphism utility panel */
+.glass-hud {
+  background: linear-gradient(145deg, rgba(16, 18, 28, 0.72), rgba(7, 8, 14, 0.56));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 24px 64px -20px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Live beat-rhythm equalizer bar animation for timeline HUD waveforms */
+@keyframes beat-bar {
+  0%, 100% {
+    transform: scaleY(0.32);
+    opacity: 0.55;
+  }
+  20% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  42% {
+    transform: scaleY(0.5);
+    opacity: 0.72;
+  }
+  65% {
+    transform: scaleY(0.86);
+    opacity: 0.92;
+  }
+  84% {
+    transform: scaleY(0.4);
+    opacity: 0.62;
+  }
+}
+
+.beat-bar {
+  transform-origin: center;
+  animation: beat-bar 0.96s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Custom cinema reticle cursor on fine-pointer desktop devices */
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body,
+  body *,
+  body *::before,
+  body *::after {
+    cursor: none !important;
+  }
+}
+
+/* Expanding click ripple & radial splice sparks */
+@keyframes cursor-ripple-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes cursor-spark-burst {
+  0% {
+    transform: translate(-50%, -50%) rotate(var(--spark-rot)) translateY(-6px) scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--spark-rot)) translateY(-34px) scaleY(0.25);
+    opacity: 0;
+  }
+}
+
+.cursor-ripple {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  border: 2px solid #00e5ff;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.75);
+  animation: cursor-ripple-expand 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cursor-ripple-delayed {
+  border-color: #c084fc;
+  box-shadow: 0 0 18px rgba(192, 132, 252, 0.65);
+  animation-delay: 0.08s;
+  animation-duration: 0.6s;
+}
+
+.cursor-spark {
+  position: absolute;
+  width: 2px;
+  height: 11px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #ffffff, #00e5ff);
+  animation: cursor-spark-burst 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Flowing signal track dash animation for the pipeline funnel diagram */
+@keyframes signal-flow-dash {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.signal-flow-line {
+  animation: signal-flow-dash 1.35s linear infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Infinite studio client marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
